@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Para a Clivia — Presente</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- RESET ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+/* ---------- CORES E BASE ---------- */
+:root{
+  --bg1:#FFE6F0;
+  --accent:#FF66A3;
+  --gold:#E6C78A;
+  --white:#FFFFFF;
+  --glass: rgba(255,255,255,0.45);
+}
+body{
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--accent));
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* ---------- PRELOADER (Capa de carregamento) ---------- */
+#preloader{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  z-index:9999;
+  flex-direction:column;
+  gap:18px;
+}
+.pre-card{
+  background:var(--white);color:#333;padding:22px 26px;border-radius:18px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.12);text-align:center;min-width:260px;
+}
+.pre-title{font-family:'Great Vibes',cursive;font-size:28px;color:var(--accent)}
+.loader {
+  width:80px;height:80px;border-radius:50%;
+  background: conic-gradient(var(--accent), var(--gold), rgba(255,255,255,0.2));
+  animation: spin 2.8s linear infinite;
+  margin: 12px auto 8px;
+  filter: blur(6px);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- LAYOUT ---------- */
+.container{max-width:1100px;margin:0 auto;padding:22px}
+section{padding:58px 16px;text-align:center}
+h1{color:var(--accent);font-size:34px;font-weight:600}
+.sub{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold);margin-top:8px}
+
+/* ---------- HEARTS ---------- */
+.heart{position:fixed;color:#fff;font-size:22px;animation: floatUp linear infinite;opacity:0.8;z-index:1}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-120vh) rotate(360deg)}}
+
+/* ---------- CARDS ---------- */
+.card{
+  background:var(--glass);backdrop-filter:blur(10px);
+  padding:22px;border-radius:16px;margin:18px auto;max-width:820px;
+  box-shadow:0 8px 30px rgba(255,255,255,0.45);
+}
+
+/* ---------- TITLES ---------- */
+.card h2{color:var(--accent);font-size:24px;margin-bottom:12px}
+
+/* ---------- GRID MOTIVOS ---------- */
+.grid{display:grid;gap:18px;margin-top:18px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+.item{
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+  padding:16px;border-radius:12px;transition:transform .28s,box-shadow .28s;
+  display:flex;align-items:center;gap:12px;justify-content:flex-start;
+}
+.item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.08)}
+.item .emoji{font-size:20px;color:var(--accent);width:36px;text-align:center}
+.item .txt{flex:1;font-weight:600;color:#333}
+
+/* ---------- BUTTON ---------- */
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:28px;background:var(--accent);
+  color:white;text-decoration:none;font-weight:600;margin-top:18px;transition:transform .2s;
+}
+.btn:hover{transform:scale(1.05);filter:brightness(.95)}
+
+/* ---------- TYPING ---------- */
+.typing{font-family:'Great Vibes',cursive;font-size:34px;color:var(--accent);margin-top:8px}
+.cursor{display:inline-block;width:10px;background:var(--accent);margin-left:8px;animation: blink .7s infinite;height:28px;vertical-align:middle}
+@keyframes blink{0%,50%{opacity:1}100%{opacity:0}}
+
+/* ---------- PLAYER ---------- */
+.player-wrap{margin-top:18px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.player-box{background:rgba(255,255,255,0.9);padding:10px;border-radius:12px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+.player-controls button{padding:8px 12px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:600}
+.player-note{font-size:13px;color:#333;opacity:0.85}
+
+/* ---------- PHOTO PLACEHOLDER ---------- */
+.photo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+.photo{width:220px;height:220px;border-radius:14px;background:linear-gradient(135deg,#fff,#ffeef7);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.08);padding:14px}
+.photo p{color:#b03f75;font-weight:700;text-align:center}
+
+/* ---------- POPUP ---------- */
+#popup{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;padding:26px;z-index:9998}
+.popup-box{background:white;padding:20px;border-radius:14px;max-width:560px;width:100%;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.popup-box p{color:#333;line-height:1.5}
+.popup-close{margin-top:12px;padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700}
+
+/* ---------- RESPONSIVO ---------- */
+@media(max-width:480px){
+  h1{font-size:26px}
+  .sub{font-size:22px}
+  .typing{font-size:26px}
+  .photo{width:170px;height:170px}
+}
+
+/* ---------- fade-in on load ---------- */
+.fade-in{opacity:0;transform:translateY(18px);transition:all .8s ease}
+.fade-in.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-card">
+    <div class="pre-title">Um presente para Clívia</div>
+    <div class="loader" aria-hidden="true"></div>
+    <div style="font-size:14px;color:#555;margin-top:6px">Carregando... <span style="color:var(--accent)">💗</span></div>
+    <div style="font-size:12px;color:#777;margin-top:8px">Pode demorar um segundo — é feito com muito carinho.</div>
+  </div>
+</div>
+
+<!-- CORAÇÕES FLUTUANTES -->
+<script>
+  // adiciona vários corações com velocidades/posições aleatórias
+  for(let i=0;i<18;i++){
+    const d = document.createElement('div');
+    d.className = 'heart';
+    d.innerHTML = '💗';
+    d.style.left = Math.random()*100 + 'vw';
+    d.style.bottom = (Math.random()*20 - 10) + 'vh';
+    d.style.fontSize = (14+Math.random()*32) + 'px';
+    d.style.opacity = (0.5 + Math.random()*0.6);
+    d.style.animationDuration = (6 + Math.random()*6) + 's';
+    document.body.appendChild(d);
+  }
+</script>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section id="hero" class="fade-in">
+    <h1>Clívia, este presente é para você…</h1>
+    <div class="sub">feito com carinho (mesmo atrasado)</div>
+  </section>
+
+  <!-- MENSAGEM ANIVERSÁRIO -->
+  <section class="fade-in">
+    <div class="card">
+      <h2>Mensagem de Aniversário Atrasado</h2>
+      <p style="line-height:1.6">
+        “Clivia, eu sei que o seu aniversário foi no dia <strong>08/10</strong> e você fez <strong>17 anos</strong>…<br>
+        Mesmo atrasado, eu ainda queria te dar algo especial.<br>
+        Coloquei meu coração inteiro nesse presente porque você merece algo bonito.”
+      </p>
+    </div>
+  </section>
+
+  <!-- DESCULPAS -->
+  <section class="fade-in">
+    <div class="card">
+      <h2>Desculpa pelo atraso...</h2>
+      <p style="line-height:1.6">
+        “Desculpa por não ter entregue isso antes… eu realmente queria que ficasse perfeito.
+        Cada detalhe foi feito pensando em você, com carinho e calma.<br><br>
+        Mesmo que tenha demorado, é tudo com a intenção de fazer você sorrir.”
+      </p>
+    </div>
+  </section>
+
+  <!-- FELICITAÇÕES -->
+  <section class="fade-in">
+    <div class="card">
+      <h2>Feliz Aniversário Atrasado</h2>
+      <p style="line-height:1.6">
+        “Feliz aniversário atrasado, Clivia!<br>
+        Que seus 17 anos sejam leves, lindos e cheios de coisas boas.<br>
+        Você merece o melhor do mundo, hoje e sempre.”
+      </p>
+    </div>
+  </section>
+
+  <!-- GRID POR QUE ELA É ESPECIAL -->
+  <section class="fade-in">
+    <h2>Por que você é especial</h2>
+    <div class="grid">
+      <div class="item"><div class="emoji">💗</div><div class="txt">Seu sorriso</div></div>
+      <div class="item"><div class="emoji">👀</div><div class="txt">Seu olhar castanho</div></div>
+      <div class="item"><div class="emoji">💇‍♀️</div><div class="txt">Seu cabelo longo e cacheado</div></div>
+      <div class="item"><div class="emoji">🤍</div><div class="txt">Seu jeito carinhoso</div></div>
+      <div class="item"><div class="emoji">✨</div><div class="txt">A forma como ilumina qualquer lugar</div></div>
+      <div class="item"><div class="emoji">☀️</div><div class="txt">Como faz meus dias melhores</div></div>
+    </div>
+  </section>
+
+  <!-- MENSAGEM ROMANTICA -->
+  <section class="fade-in">
+    <div class="card">
+      <h2>Uma Mensagem pra Minha anãzinha de jardim</h2>
+      <p style="line-height:1.6">
+        “Clivia… você é uma das pessoas mais especiais que já passaram pela minha vida.
+        Eu gosto de você de um jeito sincero e bonito.
+        Seu sorriso me acalma, sua presença me inspira e só de pensar em você meu coração já sorri.”
+      </p>
+    </div>
+  </section>
+
+  <!-- SOBRE O PRESENTE -->
+  <section class="fade-in">
+    <div class="card">
+      <h2>Sobre este presente</h2>
+      <p style="line-height:1.6">
+        “Eu fiz esse site como um presente que não envelhece,
+        um lugar onde você pode voltar sempre que quiser lembrar o quanto você é importante.
+        Mesmo atrasado, é feito com carinho dobrado.”
+      </p>
+
+      <!-- FOTO PLACEHOLDER + MENSAGEM "bah" -->
+      <div class="photo-wrap" aria-hidden="false" style="margin-top:14px">
+        <div class="photo">
+          <p>bah, não tem foto pq eu não tenho 😭</p>
+        </div>
+        <div style="font-size:13px;color:#444;max-width:420px">
+          Se você quiser, depois eu coloco uma foto sua
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYER (YouTube embed do Elvis) -->
+  <section class="fade-in">
+    <h2> </h2>
+    <div style="max-width:820px;margin:10px auto">
+      <div class="card" style="padding:14px">
+        <div style="font-weight:700;margin-bottom:8px">Can't Help Falling in Love — Elvis Presley</div>
+        <div style="font-size:13px;color:#444;margin-bottom:12px">Clique no play do vídeo abaixo para ouvir (vídeo oficial no YouTube).</div>
+
+        <!-- EMBED DO YOUTUBE -->
+        <div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.12)">
+          <!-- NOTE: vídeo oficial do Elvis. -->
+          <iframe id="ytplayer" src="https://www.youtube.com/embed/vGJTaP6anOU" title="Can't Help Falling in Love - Elvis Presley" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;"></iframe>
+        </div>
+
+        <div class="player-wrap" style="margin-top:12px">
+          <div class="player-box">
+            <div style="font-weight:700">Música via YouTube</div>
+            <div style="margin-left:8px;font-size:13px;color:#444">Toque no Video acima. Autoplay pode estar bloqueado no celular.</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:#666;margin-top:10px">Obs: eu pensei logo nessa musica pra colocar no site mas infelismente eu nao consegui</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL: TYPING + BOTÃO que abre modal -->
+  <section class="fade-in">
+    <h2>Mensagem Final</h2>
+    <div class="typing" id="typing"></div><span class="cursor" id="cursor"></span>
+
+    <div style="margin-top:16px">
+      <a class="btn" role="button" onclick="openPopup()">Clique para ler a última mensagem</a>
+    </div>
+  </section>
+
+</div> <!-- /container -->
+
+<!-- POPUP -->
+<div id="popup" role="dialog" aria-modal="true">
+  <div class="popup-box">
+    <p>
+      “Se eu pudesse voltar no tempo, teria te entregado esse presente no dia certo.
+      Como não posso, te entrego agora — com toda a sinceridade e carinho que sinto por você.
+      Espero que você goste. Você é especial pra mim.”
+    </p>
+    <div style="text-align:right">
+      <button class="popup-close" onclick="closePopup()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+/* ---------- Preloader (esconde quando a página termina de carregar) ---------- */
+window.addEventListener('load', () => {
+  // mostrar seções com fade-in
+  document.querySelectorAll('.fade-in').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('show'), 120 + i*120);
+  });
+
+  // pequena pausa pra preloader ficar bonito
+  setTimeout(()=> {
+    const p = document.getElementById('preloader');
+    if(p) p.style.display = 'none';
+  }, 900);
+});
+
+/* ---------- Popup ---------- */
+function openPopup(){
+  const pop = document.getElementById('popup');
+  if(pop) pop.style.display = 'flex';
+  // foco no texto interno para acessibilidade
+  const t = pop.querySelector('.popup-box');
+  if(t) t.focus();
+}
+function closePopup(){
+  const pop = document.getElementById('popup');
+  if(pop) pop.style.display = 'none';
+}
+// fechar popup com ESC
+document.addEventListener('keydown', (e)=> {
+  if(e.key === 'Escape') closePopup();
+});
+
+/* ---------- Typing effect ---------- */
+const typingEl = document.getElementById('typing');
+const cursorEl = document.getElementById('cursor');
+const text = "Clivia, eu te amo…";
+let idx = 0;
+function typeNow(){
+  if(idx < text.length){
+    typingEl.textContent += text.charAt(idx);
+    idx++;
+    setTimeout(typeNow, 90);
+  } else {
+    // piscar cursor mais suave
+    cursorEl.style.animation = 'blink 1s infinite';
+  }
+}
+setTimeout(typeNow, 800);
+
+/* ---------- Acessibilidade: trap focus no popup (simples) ---------- */
+document.getElementById('popup').addEventListener('keydown', function(e){
+  if(e.key === 'Tab'){
+    e.preventDefault();
+    // for simplicity, keep focus on close button
+    const btn = this.querySelector('.popup-close');
+    if(btn) btn.focus();
+  }
+});
+
+/* ---------- Pequeno efeito parallax ao rolar (leve) ---------- */
+window.addEventListener('scroll', ()=>{
+  const sc = window.scrollY;
+  // mover corações um pouco para criar profundidade
+  document.querySelectorAll('.heart').forEach((h,i)=>{
+    const speed = 0.2 + (i%5)*0.06;
+    h.style.transform = `translateY(${ -sc * speed }px)`;
+  });
+});
+
+/* ---------- Nota sobre autoplay: navegadores bloqueiam autoplay com som.
+   Temos o player do YouTube embutido (iframe). Usuário precisa tocar no vídeo. ---------- */
+
+</script>
+</body>
+</html>
